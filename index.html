@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Joni & Verny</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --romantic-pink: #fce4ec;
+            --romantic-blue: #e3f2fd;
+            --deep-pink: #f06292;
+            --deep-blue: #42a5f5;
+            --text-dark: #444;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Parallax Styling */
+        .parallax-section {
+            min-height: 100vh;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .bg-hero {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        }
+
+        .bg-mempelai {
+            background-image: linear-gradient(rgba(252, 228, 236, 0.8), rgba(227, 242, 253, 0.8)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        }
+
+        .bg-acara {
+            background-image: linear-gradient(rgba(227, 242, 253, 0.8), rgba(252, 228, 236, 0.8)), url('https://images.unsplash.com/photo-1465495910483-34574958371c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        }
+
+        .bg-gift {
+            background-image: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1513151233558-d860c5398176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        }
+
+        /* Floating Menu */
+        .floating-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 20px;
+            border: 1px solid var(--romantic-pink);
+        }
+
+        .floating-nav a {
+            color: var(--deep-blue);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .floating-nav a:hover {
+            color: var(--deep-pink);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Overlay & Slideshow */
+        .hero-content {
+            color: white;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-names {
+            font-size: 5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Countdown */
+        .countdown-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 15px;
+            border-radius: 15px;
+            min-width: 80px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .countdown-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* QR Scan Button */
+        .btn-qr {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--deep-pink);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(240, 98, 146, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-qr:hover {
+            background: var(--deep-blue);
+            transform: scale(1.1);
+        }
+
+        /* Chat Style List */
+        .chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .chat-bubble {
+            background: var(--romantic-blue);
+            padding: 12px 18px;
+            border-radius: 15px 15px 15px 2px;
+            margin-bottom: 15px;
+            width: fit-content;
+            max-width: 80%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .chat-bubble.mine {
+            background: var(--romantic-pink);
+            margin-left: auto;
+            border-radius: 15px 15px 2px 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gift Section */
+        .gift-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 2px dashed var(--romantic-blue);
+        }
+
+        .copy-btn {
+            background: var(--deep-blue);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--deep-pink);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-names { font-size: 3rem; }
+            .countdown-item { min-width: 60px; padding: 10px; }
+            .countdown-number { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol QR -->
+    <button class="btn-qr" data-bs-toggle="modal" data-bs-target="#qrModal">
+        <i class="fas fa-qrcode"></i>
+    </button>
+
+    <!-- Floating Nav -->
+    <nav class="floating-nav">
+        <a href="#home" title="Beranda"><i class="fas fa-home"></i></a>
+        <a href="#mempelai" title="Mempelai"><i class="fas fa-heart"></i></a>
+        <a href="#acara" title="Acara"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#gift" title="Hadiah"><i class="fas fa-gift"></i></a>
+        <a href="#ucapan" title="Ucapan"><i class="fas fa-comment-dots"></i></a>
+    </nav>
+
+    <!-- Section 1: Hero & Slideshow -->
+    <section id="home" class="parallax-section bg-hero">
+        <div class="hero-content">
+            <p class="mb-0 text-uppercase tracking-widest">Walimatul Ursy</p>
+            <h1 class="hero-names">Joni & Verny</h1>
+            <p class="h4 mt-3">Minggu, 19 April 2026</p>
+
+            <!-- Countdown -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <small>Hari</small>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <small>Jam</small>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <small>Menit</small>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <small>Detik</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Mempelai -->
+    <section id="mempelai" class="parallax-section bg-mempelai">
+        <div class="container text-center">
+            <h2 class="display-3 mb-5">Kedua Mempelai</h2>
+            <div class="row align-items-center">
+                <div class="col-md-5">
+                    <div class="p-4 bg-white rounded-circle shadow-lg mx-auto mb-3" style="width: 250px; height: 250px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=300&q=80" alt="Joni" class="img-fluid rounded-circle">
+                    </div>
+                    <h3>Joni Hamarlambang</h3>
+                    <p>Putra dari Bapak Suherman & Ibu Ratna</p>
+                </div>
+                <div class="col-md-2 my-4">
+                    <h2 class="display-1">&</h2>
+                </div>
+                <div class="col-md-5">
+                    <div class="p-4 bg-white rounded-circle shadow-lg mx-auto mb-3" style="width: 250px; height: 250px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1549419017-f3c33771089e?auto=format&fit=crop&w=300&q=80" alt="Verny" class="img-fluid rounded-circle">
+                    </div>
+                    <h3>Verny Jinianty</h3>
+                    <p>Putri dari Bapak Wijaya & Ibu Linda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Acara -->
+    <section id="acara" class="parallax-section bg-acara">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-md-8 bg-white p-5 rounded-4 shadow-lg">
+                    <h2 class="display-4 mb-4">Informasi Acara</h2>
+                    <div class="mb-4">
+                        <i class="fas fa-clock fa-3x text-info mb-3"></i>
+                        <h5>Pemberkatan & Resepsi</h5>
+                        <p>Minggu, 19 April 2026<br>Pukul 09.00 WIB - Selesai</p>
+                    </div>
+                    <div class="mb-4">
+                        <i class="fas fa-map-marked-alt fa-3x text-danger mb-3"></i>
+                        <h5>Lokasi Acara</h5>
+                        <p>Jalan Maju Mundur No. 12<br>Surabaya, Jawa Timur</p>
+                        <!-- Koordinat Map -->
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-7.250445,112.768845" target="_blank" class="btn btn-primary rounded-pill px-4">
+                            <i class="fas fa-directions me-2"></i> Buka Navigasi Map
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Wedding Gift -->
+    <section id="gift" class="parallax-section bg-gift">
+        <div class="container text-center">
+            <h2 class="display-3 mb-5">Wedding Gift</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="gift-card">
+                        <p class="mb-4">Doa restu Anda merupakan hadiah terindah bagi kami. Namun jika Anda ingin memberikan tanda kasih, dapat melalui:</p>
+                        <div class="d-flex align-items-center justify-content-center gap-3">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg" alt="BCA" style="height: 30px;">
+                            <div>
+                                <h4 class="mb-0">BCA - 12374892</h4>
+                                <small>A/N Joni Hamarlambang</small>
+                            </div>
+                            <button class="copy-btn" onclick="copyToClipboard('12374892')">
+                                <i class="fas fa-copy"></i> Salin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Ucapan -->
+    <section id="ucapan" class="parallax-section bg-hero" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=80');">
+        <div class="container text-center text-white">
+            <h2 class="display-3 mb-5">Ucapan & Doa</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="chat-container text-dark text-start" id="chatContainer">
+                        <!-- Dummy Chat -->
+                        <div class="chat-bubble">
+                            <strong>Rizky Amalia:</strong>
+                            <p class="mb-0">Selamat menempuh hidup baru Joni & Verny! Semoga menjadi keluarga Samawa.</p>
+                        </div>
+                        <div class="chat-bubble mine">
+                            <strong>Budi Santoso:</strong>
+                            <p class="mb-0">Barakallah! Senang melihat kalian akhirnya bersama di pelaminan.</p>
+                        </div>
+                        <div class="chat-bubble">
+                            <strong>Sinta:</strong>
+                            <p class="mb-0">Ditunggu undangannya ya, eh ini sudah diundang hehe. Sukses acaranya!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-4 text-dark shadow mt-3">
+                        <div class="mb-3 text-start">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" id="userName" class="form-control" placeholder="Masukkan nama Anda">
+                        </div>
+                        <div class="mb-3 text-start">
+                            <label class="form-label">Pesan / Ucapan</label>
+                            <textarea id="userMessage" class="form-control" rows="3" placeholder="Tulis doa Anda..."></textarea>
+                        </div>
+                        <button class="btn btn-danger w-100 rounded-pill py-2" id="btnKirim">
+                            <i class="fas fa-paper-plane me-2"></i> Kirim Ucapan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal QR Code -->
+    <div class="modal fade" id="qrModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4 rounded-4">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <h3 class="mb-3">Scan Untuk Check-In</h3>
+                <p>Gunakan QR Code ini di meja registrasi</p>
+                <div class="p-3 bg-light d-inline-block mx-auto rounded-3">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=Joni-Verny-Checkin-2026" alt="QR Code" class="img-fluid">
+                </div>
+                <div class="mt-4">
+                    <button class="btn btn-outline-secondary w-100 rounded-pill" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-success text-white">
+                <strong class="me-auto">Berhasil!</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Ucapan Anda telah terkirim. Terima kasih!
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery & Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // 1. Countdown Logic
+            const targetDate = new Date("April 19, 2026 09:00:00").getTime();
+
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff < 0) {
+                    clearInterval(timer);
+                    $('#countdown').html("<h4>Acara Sedang Berlangsung</h4>");
+                    return;
+                }
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                $('#days').text(d.toString().padStart(2, '0'));
+                $('#hours').text(h.toString().padStart(2, '0'));
+                $('#minutes').text(m.toString().padStart(2, '0'));
+                $('#seconds').text(s.toString().padStart(2, '0'));
+            }, 1000);
+
+            // 2. Kirim Ucapan Logic
+            $('#btnKirim').on('click', function() {
+                const name = $('#userName').val();
+                const msg = $('#userMessage').val();
+
+                if (name && msg) {
+                    const chatHtml = `
+                        <div class="chat-bubble mine">
+                            <strong>${name}:</strong>
+                            <p class="mb-0">${msg}</p>
+                        </div>
+                    `;
+                    $('#chatContainer').append(chatHtml);
+                    
+                    // Auto scroll ke bawah
+                    $('#chatContainer').animate({ scrollTop: $('#chatContainer')[0].scrollHeight }, 500);
+
+                    // Show Toast
+                    const toastLive = document.getElementById('liveToast');
+                    const toast = new bootstrap.Toast(toastLive);
+                    toast.show();
+
+                    // Reset Form
+                    $('#userName').val('');
+                    $('#userMessage').val('');
+                } else {
+                    alert('Mohon isi nama dan ucapan Anda.');
+                }
+            });
+
+            // 3. Smooth scroll for menu
+            $('.floating-nav a').on('click', function(event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    var hash = this.hash;
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top
+                    }, 800);
+                }
+            });
+        });
+
+        // 4. Function Copy Rekening
+        function copyToClipboard(text) {
+            const temp = $("<input>");
+            $("body").append(temp);
+            temp.val(text).select();
+            document.execCommand("copy");
+            temp.remove();
+            
+            alert("Nomor rekening " + text + " berhasil disalin!");
+        }
+    </script>
+</body>
+</html>
